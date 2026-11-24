@@ -170,12 +170,10 @@
 
     $("#hero").innerHTML =
       '<div class="hero-text reveal">' +
-        '<span class="eyebrow">// ASIC · RTL · Design Verification</span>' +
         "<h1>" + esc(S.name) + "</h1>" +
         '<p class="headline">' + esc(S.headline) + "</p>" +
         '<p class="tagline">' + esc(S.tagline) + "</p>" +
         '<div class="hero-ctas">' +
-          '<a class="btn btn-primary" href="' + esc(S.links.resume) + '" download>' + I.file + "Resume (PDF)</a>" +
           '<a class="btn" href="' + esc(S.links.linkedin) + '" target="_blank" rel="noopener">' + I.linkedin + "LinkedIn</a>" +
           '<a class="btn" href="' + esc(S.links.github) + '" target="_blank" rel="noopener">' + I.github + "GitHub</a>" +
           '<a class="btn" href="mailto:' + esc(S.email) + '">' + I.mail + "Email</a>" +

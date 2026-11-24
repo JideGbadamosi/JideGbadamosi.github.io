@@ -183,7 +183,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 7px 12px; border: 1px solid var(--accent-soft); background: var(--accent-soft); border-radius: 999px;
 }
 .hero h1 {
-  font-size: clamp(42px, 6.4vw, 78px); font-weight: 700; margin-top: 22px; letter-spacing: -0.035em;
+  font-size: clamp(42px, 6.4vw, 78px); font-weight: 700; margin-top: 0; letter-spacing: -0.035em;
 }
 .hero h1 .nick { display: block; font-size: .38em; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; margin-top: 10px; font-family: var(--font-sans); }
 .hero .headline { font: 500 clamp(17px, 2vw, 21px)/1.4 var(--font-head); color: var(--text-2); margin-top: 18px; }

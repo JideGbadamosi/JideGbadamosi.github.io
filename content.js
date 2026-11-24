@@ -26,7 +26,7 @@ window.SITE = {
     "I'm a senior at Duke studying Electrical & Computer Engineering and Computer Science, with a minor in math. I love designing hardware from the transistor up.",
     "Recently that's meant a full-custom INT8 systolic array in 65 nm, a 4-core MESI coherence system I verified across millions of random operations, and a pipelined MIPS CPU running on an FPGA.",
     "I've written RTL for a DOE radiation-detection ASIC at Brookhaven National Lab, and I now work on mixed-signal neural-recording chips in Prof. Morizio's lab.",
-    "I'm looking for full-time ASIC/RTL design or verification roles starting June 2027, especially in CPUs, GPUs, memory systems and AI accelerators.",
+    "I'm most interested in CPUs, GPUs, memory systems and AI accelerators.",
   ],
 
   projects: [
