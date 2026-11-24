@@ -13,10 +13,6 @@ window.SITE = {
   initials: "JG",
   headline: "ASIC / RTL Design & Verification · Duke ECE + CS '27",
   tagline: "I love designing hardware from the transistor up.",
-  availability: [
-    "Graduating May 2027",
-    "Open to full-time ASIC/RTL design & verification roles from June 2027",
-  ],
   location: "Durham, NC · Duke University",
   email: "babajide.gbadamosi@duke.edu",
   photo: "assets/img/headshot.jpg",

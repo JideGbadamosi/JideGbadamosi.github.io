@@ -167,12 +167,6 @@
       for (var i = 0; i < 10; i++) s += "<i></i>";
       return s + "</span>";
     };
-    var av = S.availability || [];
-    var avail = av.map(function (a, i) {
-      return i === 1
-        ? '<span class="avail-item live"><span class="dot" aria-hidden="true"></span>' + esc(a) + "</span>"
-        : '<span class="avail-item">' + esc(a) + "</span>";
-    }).join("");
 
     $("#hero").innerHTML =
       '<div class="hero-text reveal">' +
@@ -180,7 +174,6 @@
         "<h1>" + esc(S.name) + "</h1>" +
         '<p class="headline">' + esc(S.headline) + "</p>" +
         '<p class="tagline">' + esc(S.tagline) + "</p>" +
-        '<div class="avail">' + avail + "</div>" +
         '<div class="hero-ctas">' +
           '<a class="btn btn-primary" href="' + esc(S.links.resume) + '" download>' + I.file + "Resume (PDF)</a>" +
           '<a class="btn" href="' + esc(S.links.linkedin) + '" target="_blank" rel="noopener">' + I.linkedin + "LinkedIn</a>" +
@@ -356,8 +349,7 @@
     $("#contact").innerHTML =
       '<div class="contact-card reveal">' +
         '<span class="sec-idx">06 · Contact</span>' +
-        "<h2>Hiring for RTL design or verification?</h2>" +
-        "<p>I graduate in May 2027 and I'm looking for full-time ASIC/RTL design and verification roles starting June 2027.</p>" +
+        "<h2>Get in touch</h2>" +
         '<div><a class="contact-email" href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>" +
         '<button class="copy-btn" type="button" id="copy-email">copy</button></div>' +
         '<div class="contact-ctas">' +
