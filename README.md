@@ -17,7 +17,7 @@ Personal portfolio site. Plain HTML/CSS/JS: no framework, no build step.
 ## Preview locally
 
 ```bash
-cd ~/Downloads/Career/personal-website && python3 -m http.server 8765
+cd ~/Downloads/Claude/personal-website && python3 -m http.server 8765
 ```
 
 Then open http://localhost:8765. Opening `index.html` by double-clicking also works.
@@ -28,7 +28,7 @@ Then open http://localhost:8765. Opening `index.html` by double-clicking also wo
 2. Upload these files into it. Either drag them in on the repo page ("Add file → Upload files"), or run:
 
 ```bash
-cd ~/Downloads/Career/personal-website
+cd ~/Downloads/Claude/personal-website
 git init && git add . && git commit -m "Personal site"
 git branch -M main
 git remote add origin https://github.com/JideGbadamosi/JideGbadamosi.github.io.git
