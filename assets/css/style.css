@@ -12,9 +12,46 @@
   --accent-soft: rgba(42, 93, 176, 0.09);
   --accent-2: #2f8f6f;
   --accent-2-soft: rgba(47, 143, 111, 0.1);
+  --nav-bg: rgba(238, 243, 250, 0.92);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --maxw: 1040px;
   color-scheme: light;
+}
+
+/* Dark mode: follows the system unless the visitor picks one with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161d2b;
+    --surface: #1e2738;
+    --surface-2: #1a2232;
+    --border: #2c374c;
+    --border-strong: #3d4a63;
+    --text: #e7ecf5;
+    --text-2: #bcc6d8;
+    --muted: #8a96ad;
+    --accent: #8db4f0;
+    --accent-soft: rgba(141, 180, 240, 0.12);
+    --accent-2: #7fd1b0;
+    --accent-2-soft: rgba(127, 209, 176, 0.12);
+    --nav-bg: rgba(22, 29, 43, 0.92);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #161d2b;
+  --surface: #1e2738;
+  --surface-2: #1a2232;
+  --border: #2c374c;
+  --border-strong: #3d4a63;
+  --text: #e7ecf5;
+  --text-2: #bcc6d8;
+  --muted: #8a96ad;
+  --accent: #8db4f0;
+  --accent-soft: rgba(141, 180, 240, 0.12);
+  --accent-2: #7fd1b0;
+  --accent-2-soft: rgba(127, 209, 176, 0.12);
+  --nav-bg: rgba(22, 29, 43, 0.92);
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -36,7 +73,7 @@ li { margin: 4px 0; }
 .muted { color: var(--muted); }
 
 /* ---------- Nav ---------- */
-.nav { position: sticky; top: 0; z-index: 10; background: rgba(238, 243, 250, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.nav { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .nav.scrolled { border-bottom-color: var(--border); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .brand { color: var(--text); font-weight: 700; font-size: 17px; white-space: nowrap; }
@@ -44,6 +81,17 @@ li { margin: 4px 0; }
 .nav-links { display: flex; gap: 22px; align-items: center; font-size: 15px; }
 .nav-links a { color: var(--text-2); }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text-2); cursor: pointer; }
+.theme-btn:hover { color: var(--text); background: var(--accent-soft); }
+.theme-btn svg { width: 17px; height: 17px; }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; }
+}
 
 /* ---------- Hero ---------- */
 .hero { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; padding-top: 80px; padding-bottom: 72px; }
@@ -68,7 +116,7 @@ li { margin: 4px 0; }
 /* Projects */
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .pcard { display: flex; flex-direction: column; overflow: hidden; color: inherit; transition: border-color .15s, transform .15s; }
-.pcard:hover { text-decoration: none; border-color: var(--border-strong); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(19, 33, 61, 0.08); }
+.pcard:hover { text-decoration: none; border-color: var(--border-strong); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
 .pcard-fig { background: var(--surface-2); padding: 16px; aspect-ratio: 16 / 9; display: grid; place-items: center; border-bottom: 1px solid var(--border); }
 .pcard-fig .dg { width: 100%; height: 100%; }
 .pcard-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -152,7 +200,7 @@ li { margin: 4px 0; }
 @media (max-width: 600px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
   .nav-links { gap: 14px; font-size: 14px; }
-  .nav-links a[href$="#education"] { display: none; }
+  .nav-links a[href$="#education"], .nav-links a[href$="#experience"] { display: none; }
   .hero .subtitle { font-size: 18px; }
   .hero .bio { font-size: 16.5px; }
   .pp-fig { padding: 12px; }

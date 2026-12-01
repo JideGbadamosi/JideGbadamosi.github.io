@@ -269,8 +269,20 @@
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
+  function setupTheme() {
+    var root = document.documentElement, btn = $("#theme-toggle");
+    if (!btn) return;
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
+      var next = cur === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  }
+
   if ($("#hero")) { renderHero(); renderProjects(); renderExperience(); renderEducation(); renderLeadership(); }
   else if ($("#project-page")) { renderProjectPage(); }
   if ($("#contact")) renderContact();
-  renderFooter(); setupNav();
+  renderFooter(); setupNav(); setupTheme();
 })();

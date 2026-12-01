@@ -9,7 +9,7 @@ Personal portfolio site. Plain HTML/CSS/JS: no framework, no build step.
 | `content.js` | **All text on the site.** Edit this to update anything. |
 | `index.html` | Home page skeleton and meta tags |
 | `project.html` | Project page template. Each project lives at `project.html?p=<id>` (e.g. `?p=mesi`), using the `id` set in `content.js` |
-| `assets/css/style.css` | Design: colors (soft light blue) and layout |
+| `assets/css/style.css` | Design: colors (light and dark mode) and layout |
 | `assets/js/main.js` | Renders `content.js` and draws the project diagrams |
 | `assets/img/headshot.jpg` | Headshot (900×900) |
 
