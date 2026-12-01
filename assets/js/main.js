@@ -4,7 +4,6 @@
   var S = window.SITE;
   if (!S) return;
 
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var esc = function (s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -160,274 +159,119 @@
 
   function diagram(key, uid) { return D[key] ? D[key](uid) : ""; }
 
+  /* ---------------------------- Helpers ---------------------------- */
+  function tags(t) { return '<div class="tags">' + t.map(function (x) { return '<span class="tag">' + esc(x) + "</span>"; }).join("") + "</div>"; }
+  function chips(arr) { return '<div class="chips">' + arr.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("") + "</div>"; }
+  function list(arr, cls) { return "<ul" + (cls ? ' class="' + cls + '"' : "") + ">" + arr.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"; }
+  function meta(p) { return '<div class="meta">' + esc(p.date) + (p.team ? '<span class="dot">·</span>' + esc(p.team) : "") + "</div>"; }
+
   /* ---------------------------- Sections ---------------------------- */
   function renderHero() {
-    var pins = function (cls) {
-      var s = '<span class="' + cls + '">';
-      for (var i = 0; i < 10; i++) s += "<i></i>";
-      return s + "</span>";
-    };
-
     $("#hero").innerHTML =
-      '<div class="hero-text reveal">' +
-        "<h1>" + esc(S.name) + "</h1>" +
-        '<p class="headline">' + esc(S.headline) + "</p>" +
-        '<p class="tagline">' + esc(S.tagline) + "</p>" +
-        '<div class="hero-ctas">' +
-          '<a class="btn" href="' + esc(S.links.linkedin) + '" target="_blank" rel="noopener">' + I.linkedin + "LinkedIn</a>" +
-          '<a class="btn" href="' + esc(S.links.github) + '" target="_blank" rel="noopener">' + I.github + "GitHub</a>" +
-          '<a class="btn" href="mailto:' + esc(S.email) + '">' + I.mail + "Email</a>" +
+      "<div>" +
+        "<h1>Hi, I'm " + esc(S.name) + "</h1>" +
+        '<p class="subtitle">' + esc(S.subtitle) + "</p>" +
+        '<p class="loc">' + I.pin + esc(S.location) + "</p>" +
+        '<p class="bio">' + esc(S.bio) + "</p>" +
+        '<div class="socials">' +
+          '<a href="mailto:' + esc(S.email) + '" aria-label="Email">' + I.mail + "</a>" +
+          '<a href="' + esc(S.links.github) + '" target="_blank" rel="noopener" aria-label="GitHub">' + I.github + "</a>" +
+          '<a href="' + esc(S.links.linkedin) + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + I.linkedin + "</a>" +
         "</div>" +
-        '<p class="hero-loc">' + I.pin + esc(S.location) + "</p>" +
       "</div>" +
-      '<div class="chip-wrap reveal" aria-hidden="false">' +
-        '<div class="pins" aria-hidden="true">' + pins("top") + pins("bottom") + pins("left") + pins("right") + "</div>" +
-        '<div class="chip">' +
-          '<img src="' + esc(S.photo) + '" alt="Portrait of ' + esc(S.name) + '" width="900" height="900" fetchpriority="high" />' +
-        "</div>" +
-        '<span class="pin1" aria-hidden="true"></span>' +
-        '<span class="chip-label" aria-hidden="true">' + esc(S.name.toUpperCase()) + "<br><b>DUKE</b> · ECE + CS · '27</span>" +
-      "</div>" +
-      '<div class="wave" aria-hidden="true">' + waveform() + "</div>";
-
-    if (!reduceMotion) {
-      var all = document.querySelectorAll(".pins i");
-      setInterval(function () {
-        for (var k = 0; k < all.length; k++) all[k].classList.remove("on");
-        for (var j = 0; j < 5; j++) all[(Math.random() * all.length) | 0].classList.add("on");
-      }, 900);
-    }
+      '<div class="photo"><img src="' + esc(S.photo) + '" alt="Photo of ' + esc(S.name) + '" width="900" height="900" fetchpriority="high" /></div>';
   }
-
-  function waveform() {
-    var W = 1100, x0 = 54, p = 26, clk = "M" + x0 + " 22", x = x0;
-    while (x < W) { clk += "V6H" + Math.min(x + p / 2, W) + "V22H" + Math.min(x + p, W); x += p; }
-    var bits = [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0];
-    var y = function (b) { return b ? 34 : 50; };
-    var dat = "M" + x0 + " " + y(bits[0]); x = x0;
-    for (var i = 0; i < bits.length && x < W; i++) { dat += "V" + y(bits[i]) + "H" + Math.min(x + p, W); x += p; }
-    return '<svg viewBox="0 0 ' + W + ' 60" preserveAspectRatio="xMinYMid slice">' +
-      '<text class="lbl" x="0" y="18">clk</text><text class="lbl" x="0" y="46">valid</text>' +
-      '<path class="sig clk draw" d="' + clk + '" vector-effect="non-scaling-stroke"/>' +
-      '<path class="sig dat draw" d="' + dat + '" vector-effect="non-scaling-stroke"/></svg>';
-  }
-
-  function splitValue(v) {
-    var m = String(v).match(/^([~\d.,/]+)(.*)$/);
-    return m ? esc(m[1]) + (m[2] ? '<span class="u">' + esc(m[2]) + "</span>" : "") : esc(v);
-  }
-
-  function renderStats() {
-    $("#stats").innerHTML = (S.stats || []).map(function (s) {
-      return '<div class="stat reveal"><div class="v">' + splitValue(s.value) + '</div><div class="l">' + esc(s.label) + "</div></div>";
-    }).join("");
-  }
-
-  function renderAbout() {
-    $("#about-body").innerHTML =
-      '<div class="about">' +
-        '<div class="about-text reveal">' + S.about.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
-      "</div>";
-  }
-
-  function metricsHTML(ms) {
-    return '<div class="metrics n' + ms.length + '">' + ms.map(function (m) {
-      return '<div class="metric"><div class="mv">' + esc(m.value) + '</div><div class="ml">' + esc(m.label) + "</div></div>";
-    }).join("") + "</div>";
-  }
-  function tagsHTML(t) { return '<div class="tags">' + t.map(function (x) { return '<span class="tag">' + esc(x) + "</span>"; }).join("") + "</div>"; }
-  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
   function renderProjects() {
-    var grid = $("#project-grid");
-    grid.innerHTML = S.projects.map(function (p, i) {
-      var cls = i < 2 ? "feature" + (i === 1 ? " rev" : "") : "small";
-      var ms = i < 2 ? p.metrics : p.metrics.slice(0, 4);
-      return '<a class="card ' + cls + ' reveal" href="project.html?p=' + encodeURIComponent(p.id) + '" aria-label="' + esc(p.title) + ': project page">' +
-        (p.diagram ? '<div class="card-fig">' + diagram(p.diagram, "c" + i) + "</div>" : "") +
-        '<div class="card-body">' +
-          '<div class="card-meta"><span class="num">P' + pad(i + 1) + "</span><span>" + esc(p.date) + "</span>" + (p.team ? '<span class="team">' + esc(p.team) + "</span>" : "") + "</div>" +
-          "<h3>" + esc(p.title) + "</h3>" +
-          '<p class="sum">' + esc(p.summary) + "</p>" +
-          metricsHTML(ms) +
-          tagsHTML(p.tags) +
-          '<span class="card-cta">View project ' + I.arrow + "</span>" +
-        "</div></a>";
+    $("#project-grid").innerHTML = S.projects.map(function (p, i) {
+      return '<a class="card pcard" href="project.html?p=' + encodeURIComponent(p.id) + '">' +
+        (p.diagram ? '<div class="pcard-fig">' + diagram(p.diagram, "c" + i) + "</div>" : "") +
+        '<div class="pcard-body"><h3>' + esc(p.title) + "</h3><p>" + esc(p.summary) + "</p>" + meta(p) + tags(p.tags) + "</div></a>";
     }).join("");
   }
 
-  /* ------------------------- Project page ------------------------- */
   function renderProjectPage() {
     var id = new URLSearchParams(location.search).get("p");
     var i = -1;
     S.projects.forEach(function (p, k) { if (p.id === id) i = k; });
     var root = $("#project-page");
     if (i < 0) {
-      root.innerHTML = '<div class="pp-missing"><h1>Project not found</h1><p class="muted">That link doesn\'t match a project.</p>' +
-        '<a class="btn" href="index.html#projects">' + I.arrow + "All projects</a></div>";
+      root.innerHTML = '<a class="back" href="index.html#projects">← All projects</a><h1>Project not found</h1>';
       return;
     }
-    var p = S.projects[i];
-    var prev = S.projects[(i - 1 + S.projects.length) % S.projects.length];
-    var next = S.projects[(i + 1) % S.projects.length];
+    var p = S.projects[i], n = S.projects.length;
+    var prev = S.projects[(i - 1 + n) % n], next = S.projects[(i + 1) % n];
     document.title = p.title + " · " + S.name;
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", p.summary);
 
     root.innerHTML =
-      '<a class="back" href="index.html#projects"><span class="back-arrow">' + I.arrow + "</span>All projects</a>" +
-      '<header class="pp-head reveal">' +
-        '<div class="card-meta"><span class="num">P' + pad(i + 1) + " / " + pad(S.projects.length) + "</span><span>" + esc(p.date) + "</span>" +
-          (p.team ? '<span class="team">' + esc(p.team) + "</span>" : "") + "</div>" +
-        "<h1>" + esc(p.title) + "</h1>" +
-        '<p class="pp-sum">' + esc(p.summary) + "</p>" +
-        tagsHTML(p.tags) +
-        (p.repo ? '<div class="pp-actions"><a class="btn" href="' + esc(p.repo) + '" target="_blank" rel="noopener">' + I.github + "View code on GitHub</a></div>" : "") +
-      "</header>" +
-      (p.diagram ? '<figure class="pp-fig reveal">' + diagram(p.diagram, "pp") + "</figure>" : "") +
-      '<section class="pp-block reveal" aria-label="Key numbers"><div class="pp-label">Key numbers</div>' + metricsHTML(p.metrics) + "</section>" +
-      '<div class="pp-sections">' + p.sections.map(function (s, k) {
-        return '<section class="pp-sec reveal"><div class="pp-label"><span class="num">' + pad(k + 1) + "</span>" + esc(s.heading) + "</div><ul>" +
-          s.items.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("") + "</ul></section>";
-      }).join("") + "</div>" +
-      '<section class="pp-block reveal"><div class="pp-label">Tools</div>' + chips(p.tools) + "</section>" +
+      '<a class="back" href="index.html#projects">← All projects</a>' +
+      (p.diagram ? '<figure class="pp-fig">' + diagram(p.diagram, "pp") + "</figure>" : "") +
+      "<h1>" + esc(p.title) + "</h1>" +
+      '<p class="pp-sum">' + esc(p.summary) + "</p>" +
+      meta(p) + tags(p.tags) +
+      (p.repo ? '<div class="pp-actions"><a class="btn" href="' + esc(p.repo) + '" target="_blank" rel="noopener">' + I.github + "View code</a></div>" : "") +
+      '<section class="pp-block"><h2>Results</h2><div class="nums">' + p.metrics.map(function (m) {
+        return '<div class="card num-card"><div class="v">' + esc(m.value) + '</div><div class="l">' + esc(m.label) + "</div></div>";
+      }).join("") + "</div></section>" +
+      p.sections.map(function (s) { return '<section class="pp-block"><h2>' + esc(s.heading) + "</h2>" + list(s.items) + "</section>"; }).join("") +
+      '<section class="pp-block"><h2>Tools</h2>' + chips(p.tools) + "</section>" +
       '<nav class="pp-nav" aria-label="More projects">' +
-        '<a class="pp-nav-item prev" href="project.html?p=' + encodeURIComponent(prev.id) + '"><span class="pp-nav-dir">← Previous</span><span class="pp-nav-title">' + esc(prev.title) + "</span></a>" +
-        '<a class="pp-nav-item next" href="project.html?p=' + encodeURIComponent(next.id) + '"><span class="pp-nav-dir">Next →</span><span class="pp-nav-title">' + esc(next.title) + "</span></a>" +
+        '<a href="project.html?p=' + encodeURIComponent(prev.id) + '"><small>← Previous</small>' + esc(prev.title) + "</a>" +
+        '<a class="next" href="project.html?p=' + encodeURIComponent(next.id) + '"><small>Next →</small>' + esc(next.title) + "</a>" +
       "</nav>";
   }
 
   function renderExperience() {
-    $("#timeline").innerHTML = S.experience.map(function (x) {
-      return '<li class="tl reveal' + (x.current ? " current" : "") + '"><span class="tl-node" aria-hidden="true"></span><div class="tl-card">' +
-        '<div class="tl-top"><h3>' + esc(x.role) + '</h3><span class="tl-dates">' +
-          (x.current ? '<span class="now">● </span>' : "") + esc(x.dates) + "</span></div>" +
-        '<p class="tl-org">' + esc(x.org) + (x.detail ? ' <span class="sub">· ' + esc(x.detail) + "</span>" : "") + ' <span class="sub">· ' + esc(x.location) + "</span></p>" +
-        "<ul>" + x.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
-      "</div></li>";
+    $("#jobs").innerHTML = S.experience.map(function (x) {
+      return '<div class="card job"><div class="job-top"><h3>' + esc(x.role) + '</h3><span class="meta">' + esc(x.dates) + "</span></div>" +
+        '<p class="org">' + esc(x.org) + (x.detail ? " · " + esc(x.detail) : "") + " · " + esc(x.location) + "</p>" +
+        list(x.bullets) + "</div>";
     }).join("");
   }
-
-  function chips(arr) { return '<div class="chips">' + arr.map(function (c) { return '<span class="chip-s">' + esc(c) + "</span>"; }).join("") + "</div>"; }
 
   function renderEducation() {
     var e = S.education;
     $("#edu").innerHTML =
-      '<div class="panel reveal">' +
-        '<div class="edu-school"><span class="edu-badge" aria-hidden="true">D</span><div><h3>' + esc(e.school) + "</h3>" +
-        '<div class="edu-meta">' + esc(e.college) + " · " + esc(e.location) + "</div></div></div>" +
-        '<div class="edu-meta" style="margin-top:14px">' + esc(e.dates) + "</div>" +
-        '<ul class="degrees">' + e.degrees.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" +
-        e.coursework.map(function (c) { return '<div class="subhead">Coursework · ' + esc(c.group) + "</div>" + chips(c.items); }).join("") +
+      '<div class="card panel"><div class="job-top"><h3>' + esc(e.school) + '</h3><span class="meta">' + esc(e.dates) + "</span></div>" +
+        '<p class="muted">' + esc(e.college) + " · " + esc(e.location) + "</p>" +
+        list(e.degrees, "degrees") +
+        e.coursework.map(function (c) { return '<div class="sub">' + esc(c.group) + " coursework</div>" + chips(c.items); }).join("") +
       "</div>" +
-      '<div class="panel reveal"><h3>Skills</h3><div style="margin-top:16px">' +
-        S.skills.map(function (s) { return '<div class="skill-row"><span class="g">' + esc(s.group) + "</span>" + chips(s.items) + "</div>"; }).join("") +
-      "</div></div>";
+      '<div class="card panel"><h3>Skills</h3>' +
+        S.skills.map(function (s) { return '<div class="sub">' + esc(s.group) + "</div>" + chips(s.items); }).join("") +
+      "</div>";
   }
 
   function renderLeadership() {
     var L = S.leadership;
     $("#lead").innerHTML =
-      '<div class="lead-grid">' +
-        '<div class="panel reveal">' +
-          '<div class="card-meta"><span class="num">LEAD</span><span>' + esc(L.dates) + "</span></div>" +
-          '<h3 style="margin-top:8px">' + esc(L.role) + "</h3>" +
-          '<p class="muted" style="margin-top:4px">' + esc(L.org) + "</p>" +
-          metricsHTML(L.metrics) +
-          '<ul class="b">' + L.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
-        "</div>" +
-        '<div class="panel reveal">' +
-          '<div class="subhead" style="margin-top:0">Activities</div>' + chips(S.activities) +
-          '<div class="subhead">Outside the lab</div>' + chips(S.interests) +
-        "</div>" +
-      "</div>";
+      '<div class="card panel"><div class="job-top"><h3>' + esc(L.role) + '</h3><span class="meta">' + esc(L.dates) + "</span></div>" +
+        '<p class="muted">' + esc(L.org) + "</p>" + list(L.bullets, "b") + "</div>" +
+      '<div class="card panel"><h3>Activities</h3>' + chips(S.activities) +
+        '<div class="sub">Interests</div>' + chips(S.interests) + "</div>";
   }
 
   function renderContact() {
-    $("#contact").innerHTML =
-      '<div class="contact-card reveal">' +
-        '<span class="sec-idx">06 · Contact</span>' +
-        "<h2>Get in touch</h2>" +
-        '<div><a class="contact-email" href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>" +
-        '<button class="copy-btn" type="button" id="copy-email">copy</button></div>' +
-        '<div class="contact-ctas">' +
-          '<a class="btn btn-primary" href="' + esc(S.links.resume) + '" download>' + I.file + "Download resume</a>" +
-          '<a class="btn" href="' + esc(S.links.linkedin) + '" target="_blank" rel="noopener">' + I.linkedin + "LinkedIn</a>" +
-          '<a class="btn" href="' + esc(S.links.github) + '" target="_blank" rel="noopener">' + I.github + "GitHub</a>" +
-        "</div>" +
-      "</div>";
-    $("#copy-email").addEventListener("click", function () {
-      var b = this;
-      var done = function () { b.textContent = "copied ✓"; setTimeout(function () { b.textContent = "copy"; }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(S.email).then(done, function () {});
-    });
+    $("#contact").innerHTML = "<h2>Contact</h2><p>Email me at <a href=\"mailto:" + esc(S.email) + '">' + esc(S.email) +
+      '</a>, or find me on <a href="' + esc(S.links.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>.</p>';
   }
 
   function renderFooter() {
-    $("#footer").innerHTML =
-      "<span>© " + new Date().getFullYear() + " " + esc(S.name) + " · Last updated " + esc(S.lastUpdated) + "</span>" +
-      '<a href="#top">Back to top ↑</a>';
+    $("#footer").innerHTML = "<span>© " + new Date().getFullYear() + " " + esc(S.name) + "</span>" +
+      '<a href="' + esc(S.links.github) + '" target="_blank" rel="noopener">GitHub</a>';
     $("#nav-resume").setAttribute("href", S.links.resume);
   }
 
-  /* -------------------------- Interactions -------------------------- */
-  function setupTheme() {
-    var root = document.documentElement, btn = $("#theme-toggle");
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    var current = function () { return root.getAttribute("data-theme") || (mq.matches ? "dark" : "light"); };
-    btn.addEventListener("click", function () {
-      var next = current() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-  }
-
   function setupNav() {
-    var nav = $(".nav"), menu = $("#menu-btn"), links = $("#nav-links");
+    var nav = $(".nav");
     var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    menu.addEventListener("click", function () {
-      var open = links.classList.toggle("open");
-      menu.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
-    });
-    if ("IntersectionObserver" in window) {
-      var map = {};
-      links.querySelectorAll("a").forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting && map[en.target.id]) {
-            Object.keys(map).forEach(function (k) { map[k].classList.remove("active"); });
-            map[en.target.id].classList.add("active");
-          }
-        });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
-    }
   }
 
-  function setupReveal() {
-    var els = document.querySelectorAll(".reveal");
-    if (reduceMotion || !("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
-    var vh = window.innerHeight;
-    els.forEach(function (e, i) {
-      if (e.getBoundingClientRect().top < vh) { e.classList.add("in"); return; } // above the fold: show at once
-      e.style.transitionDelay = (i % 4) * 60 + "ms"; io.observe(e);
-    });
-  }
-
-  if ($("#hero")) {
-    renderHero(); renderAbout(); renderProjects(); renderExperience();
-    renderEducation(); renderLeadership();
-  } else if ($("#project-page")) {
-    renderProjectPage();
-  }
+  if ($("#hero")) { renderHero(); renderProjects(); renderExperience(); renderEducation(); renderLeadership(); }
+  else if ($("#project-page")) { renderProjectPage(); }
   if ($("#contact")) renderContact();
-  renderFooter();
-  setupTheme(); setupNav(); setupReveal();
+  renderFooter(); setupNav();
 })();

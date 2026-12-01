@@ -11,9 +11,8 @@
 window.SITE = {
   name: "Jide Gbadamosi",
   initials: "JG",
-  headline: "ASIC / RTL Design & Verification · Duke ECE + CS '27",
-  tagline: "I love designing hardware from the transistor up.",
-  location: "Durham, NC · Duke University",
+  subtitle: "electrical & computer engineer, RTL designer, researcher",
+  location: "Durham, NC",
   email: "babajide.gbadamosi@duke.edu",
   photo: "assets/img/headshot.jpg",
   links: {
@@ -22,12 +21,8 @@ window.SITE = {
     github: "https://github.com/JideGbadamosi",
   },
 
-  about: [
-    "I'm a senior at Duke studying Electrical & Computer Engineering and Computer Science, with a minor in math. I love designing hardware from the transistor up.",
-    "Recently that's meant a full-custom INT8 systolic array in 65 nm, a 4-core MESI coherence system I verified across millions of random operations, and a pipelined MIPS CPU running on an FPGA.",
-    "I've written RTL for a DOE radiation-detection ASIC at Brookhaven National Lab, and I now work on mixed-signal neural-recording chips in Prof. Morizio's lab.",
-    "I'm most interested in CPUs, GPUs, memory systems and AI accelerators.",
-  ],
+  bio:
+    "Senior at Duke studying ECE and CS, with a minor in math. Research assistant in Prof. Morizio's mixed-signal IC lab, and previously wrote RTL for a radiation-detection ASIC at Brookhaven National Lab. Interested in CPUs, GPUs, memory systems and AI accelerators.",
 
   projects: [
     {
