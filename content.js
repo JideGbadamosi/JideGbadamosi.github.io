@@ -16,7 +16,6 @@ window.SITE = {
   email: "babajide.gbadamosi@duke.edu",
   photo: "assets/img/headshot.jpg",
   links: {
-    resume: "Babajide_Gbadamosi_Resume.pdf",
     linkedin: "https://www.linkedin.com/in/babajidegbadamosi",
     github: "https://github.com/JideGbadamosi",
   },

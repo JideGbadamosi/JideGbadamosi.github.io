@@ -12,7 +12,6 @@ Personal portfolio site. Plain HTML/CSS/JS: no framework, no build step.
 | `assets/css/style.css` | Design: colors (Duke navy) and layout |
 | `assets/js/main.js` | Renders `content.js` and draws the project diagrams |
 | `assets/img/headshot.jpg` | Headshot (900×900) |
-| `Babajide_Gbadamosi_Resume.pdf` | Resume linked by every "Resume" button |
 
 ## Preview locally
 
@@ -42,7 +41,6 @@ git push -u origin main
 
 ## Common updates
 
-- **New resume:** replace `Babajide_Gbadamosi_Resume.pdf`, keeping the same filename.
 - **Link a project's code:** in `content.js`, set `repo: "https://github.com/JideGbadamosi/<repo>"` on that project. A "View code" button then appears on its project page. Leave `repo` empty for Duke course code that can't be public.
 - **New job or project:** copy an existing block in `content.js` and edit it.
 - **Photo:** replace `assets/img/headshot.jpg` with a square image.

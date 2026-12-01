@@ -39,13 +39,11 @@ li { margin: 4px 0; }
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(1, 33, 105, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .nav.scrolled { border-bottom-color: var(--border); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
-.brand { color: var(--text); font-weight: 700; font-size: 17px; }
+.brand { color: var(--text); font-weight: 700; font-size: 17px; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .nav-links { display: flex; gap: 22px; align-items: center; font-size: 15px; }
 .nav-links a { color: var(--text-2); }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
-.nav-links .nav-resume { color: var(--text); border: 1px solid var(--border-strong); padding: 5px 12px; border-radius: 8px; }
-.nav-links .nav-resume:hover { background: var(--surface); }
 
 /* ---------- Hero ---------- */
 .hero { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; padding-top: 80px; padding-bottom: 72px; }
@@ -153,7 +151,8 @@ li { margin: 4px 0; }
 }
 @media (max-width: 600px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
-  .nav-links a:not(.nav-resume) { display: none; }
+  .nav-links { gap: 14px; font-size: 14px; }
+  .nav-links a[href$="#education"] { display: none; }
   .hero .subtitle { font-size: 18px; }
   .hero .bio { font-size: 16.5px; }
   .pp-fig { padding: 12px; }

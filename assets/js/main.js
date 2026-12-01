@@ -261,7 +261,6 @@
   function renderFooter() {
     $("#footer").innerHTML = "<span>© " + new Date().getFullYear() + " " + esc(S.name) + "</span>" +
       '<a href="' + esc(S.links.github) + '" target="_blank" rel="noopener">GitHub</a>';
-    $("#nav-resume").setAttribute("href", S.links.resume);
   }
 
   function setupNav() {
