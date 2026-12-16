@@ -23,6 +23,7 @@ window.SITE = {
   links: {
     linkedin: "https://www.linkedin.com/in/babajidegbadamosi",
     github: "https://github.com/JideGbadamosi",
+    resume: "Babajide_Gbadamosi_Resume.pdf",
   },
 
   bio:
